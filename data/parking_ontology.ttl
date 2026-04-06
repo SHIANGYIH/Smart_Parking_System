@@ -1,0 +1,83 @@
+@prefix park: <http://example.org/parking#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix mal: <http://example.org/malaysia#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+
+park:ParkingLocation a owl:Class ;
+    rdfs:label "Parking location" ;
+    rdfs:comment "A parking facility in Malaysia" .
+
+mal:State a owl:Class ;
+    rdfs:label "Malaysian state" .
+
+park:hasState a owl:ObjectProperty ;
+    rdfs:label "located in state" ;
+    rdfs:domain park:ParkingLocation ;
+    rdfs:range mal:State .
+
+park:totalSpaces a owl:DatatypeProperty ;
+    rdfs:label "total parking spaces" ;
+    rdfs:domain park:ParkingLocation ;
+    rdfs:range xsd:integer .
+
+park:availableSpaces a owl:DatatypeProperty ;
+    rdfs:label "available parking spaces" ;
+    rdfs:domain park:ParkingLocation ;
+    rdfs:range xsd:integer .
+
+park:type a owl:DatatypeProperty ;
+    rdfs:label "parking type" ;
+    rdfs:domain park:ParkingLocation ;
+    rdfs:range xsd:string .
+
+park:ParkingStatus a owl:Class ;
+    rdfs:label "Parking status update" .
+
+park:forLocation a owl:ObjectProperty ;
+    rdfs:label "status for location" ;
+    rdfs:domain park:ParkingStatus ;
+    rdfs:range park:ParkingLocation .
+
+park:timestamp a owl:DatatypeProperty ;
+    rdfs:label "timestamp of status" ;
+    rdfs:domain park:ParkingStatus ;
+    rdfs:range xsd:dateTime .
+
+park:status a owl:DatatypeProperty ;
+    rdfs:label "operational status" ;
+    rdfs:domain park:ParkingStatus ;
+    rdfs:range xsd:string .
+
+park:availableSpaces a owl:DatatypeProperty ;
+    rdfs:label "available parking spaces" ;
+    rdfs:domain park:ParkingLocation ;
+    rdfs:range xsd:integer .
+
+park:Reservation a owl:Class ;
+    rdfs:label "Parking reservation" .
+
+park:reservedSpaces a owl:DatatypeProperty ;
+    rdfs:domain park:Reservation ;
+    rdfs:range xsd:integer .
+
+park:vehicleNumber a owl:DatatypeProperty ;
+    rdfs:domain park:Reservation ;
+    rdfs:range xsd:string .
+
+park:duration a owl:DatatypeProperty ;
+    rdfs:domain park:Reservation ;
+    rdfs:range xsd:integer .
+
+park:startTime a owl:DatatypeProperty ;
+    rdfs:domain park:Reservation ;
+    rdfs:range xsd:dateTime .
+
+park:endTime a owl:DatatypeProperty ;
+    rdfs:domain park:Reservation ;
+    rdfs:range xsd:dateTime .
+
+park:status a owl:DatatypeProperty ;
+    rdfs:domain park:Reservation ;
+    rdfs:range xsd:string .

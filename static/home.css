@@ -1,0 +1,552 @@
+/* General Body and Container Styles */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #fff;
+    background-color: #1a2a4a; /* Dark blue background */
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header/Navbar Styles */
+.navbar {
+    background-color: #1a2a4a;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+}
+
+.navbar .logo img {
+    height: 30px; /* Adjust logo size */
+    margin-right: 10px;
+}
+
+.navbar .logo span {
+    font-weight: bold;
+    font-size: 20px;
+    color: #ffd700; /* Yellow for ParkEase text */
+}
+
+.nav-links ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 30px; /* Space between main navigation items */
+}
+
+.nav-links li {
+    position: relative; /* Crucial for dropdown positioning */
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+    display: flex; /* To align dropdown arrow */
+    align-items: center;
+}
+
+.nav-links a:hover {
+    color: #ffd700; /* Yellow on hover */
+}
+
+/*
+/* Dropdown Arrow Styling */
+.dropdown-arrow {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 4px solid #fff; /* White arrow */
+    margin-left: 8px;
+    vertical-align: middle;
+    transition: transform 0.3s ease; /* Smooth rotation */
+}
+*/
+
+/* Rotate arrow when the dropdown is active/hovered */
+.has-dropdown:hover > a .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* Dropdown Menu Styles */
+.dropdown-menu {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 100%; /* Position right below the parent link */
+    left: 0;
+    background-color: #ffffff; /* Darker background for the dropdown */
+    min-width: 200px; /* Adjust width as needed */
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.4);
+    z-index: 10; /* Ensure it appears above other content */
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+    border-radius: 5px;
+    opacity: 0; /* Start with opacity 0 for fade effect */
+    visibility: hidden; /* Hide until hover for better performance */
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    max-height: 300px; /* Limit height for long lists */
+    overflow-y: auto; /* Enable scrolling for long lists */
+}
+
+.dropdown-menu li {
+    width: 100%; /* Make list items take full width of dropdown */
+}
+
+.dropdown-menu li a {
+    color: #000000;
+    padding: 10px 20px;
+    text-decoration: none;
+    display: block; /* Make the whole area clickable */
+    text-align: left;
+    white-space: nowrap; /* Prevent items from wrapping */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dropdown-menu li a:hover {
+    background-color: #3e5687; /* Hover background for dropdown items */
+    color: #ffd700;
+}
+
+/* Show the dropdown menu on hover of the parent li */
+.nav-links .has-dropdown:hover .dropdown-menu {
+    display: block; /* Show the dropdown */
+    opacity: 1; /* Fade in */
+    visibility: visible; /* Make visible */
+}
+
+/* Hero Section Styles */
+.hero-section {
+    text-align: center;
+    padding: 100px 0;
+    min-height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* You can add background images here if you have them */
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background for text */
+    padding: 40px;
+    border-radius: 8px;
+    position: relative;
+    border-top: 5px solid #ffd700;
+    border-bottom: 5px solid #ffd700;
+}
+
+.hero-content h1 {
+    font-size: 56px;
+    color: #4a90e2; /* Blue color for heading */
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #ccc;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-partner {
+    display: inline-flex;
+    align-items: center;
+    background-color: #2e7bff; /* Blue button */
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-partner:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+    transform: translateY(-5px);
+}
+
+.arrow-icon {
+    margin-left: 10px;
+    font-size: 24px;
+    line-height: 1;
+}
+
+/*parking_spots*/
+.datetime-box{
+    display: inline-block;
+    font-style: bold;
+    color: #333;
+    font-weight: 600;
+    background-color: #e9f5ff;
+    padding: 6px 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 123, 255, 0.2);
+}
+
+
+.parking-cards {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    margin-bottom: 50px;
+}
+
+.parking-cards-header {
+    background-color: #2e7bff;
+    color: white;
+    padding: 15px;
+}
+
+.parking-cards-header h3 {
+    margin: 0;
+}
+
+.parking-cards-body {
+    padding: 15px;
+}
+
+.availability {
+    display: flex;
+    justify-content: space-between;
+    color: #1c1c1c;
+    margin-bottom: 10px;
+}
+
+.availability-bar {
+    height: 10px;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.availability-fill {
+    height: 100%;
+    background-color: #4CAF50;
+    margin-bottom: 10px;
+}
+
+.parking-type {
+    display: inline-block;
+    padding: 3px 8px;
+    background-color: #f0f0f0;
+    color: #1c1c1c;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-right: 5px;
+}
+
+.parking-actions {
+    margin-top: 15px;
+}
+/*parking_spots*/
+
+/*Payment*/
+.payment-container {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.payment-container h2 {
+    text-align: center;
+    color: #2e7bff;
+    font-size: 30px;
+}
+
+.payment-type {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1c1c1c;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    margin: 30px 0 8px;
+    font-weight: bold;
+    color: #1c1c1c;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #1c1c1c;
+    text-transform: uppercase;
+}
+
+.duration-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.duration-buttons button {
+    flex: 1;
+    margin: 0 5px;
+    padding: 10px 0;
+    font-weight: 600;
+    background-color: #2e7bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.duration-buttons button.selected,
+.duration-buttons button:hover {
+    background-color: #1a5fd9;
+}
+
+.info {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #1c1c1c;
+    }
+
+.info span {
+    font-weight: 600;
+}
+
+.payment-methods {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.payment-methods button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: #1c1c1c;
+    transition: color 0.3s ease;
+}
+
+.payment-methods button:hover {
+    color: #1a5fd9;
+    transform: translateY(-5px);
+}
+
+.payment-methods button.selected {
+    color: #1a5fd9;
+    font-weight: 300;
+}
+
+.payment-methods img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 8px;
+}
+
+.submit-btn {
+    display: inline-flex;
+    align-items: center;
+    background-color: #2e7bff; /* Blue button */
+    color: #fff;
+    padding: 15px 30px;
+    margin-top: 15px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-btn button.selected,
+.submit-btn button:hover {
+    background-color: #1a5fd9;
+}
+/*Payment*/
+
+/*history*/
+.history-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.reservation-section {
+    margin-bottom: 40px;
+}
+
+.reservation-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.reservation-card.active h3{
+    color:  #2e7bff;
+    font-weight: 700;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    font-size: 35px;
+}
+
+.reservation-card.past h3{
+    color:  #3a3a3a;
+    font-weight: 700;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    font-size: 35px;
+}
+
+.reservation-card.active {
+    border-left: 4px solid #4CAF50;
+}
+
+.reservation-card.past {
+    border-left: 4px solid #9E9E9E;
+    opacity: 0.8;
+}
+
+.reservation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.status-badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.reservation-card.active .status-badge {
+    background: #4CAF50;
+    color: white;
+}
+
+.reservation-card.past .status-badge {
+    background: #9E9E9E;
+    color: white;
+}
+
+.reservation-details {
+    margin-bottom: 15px;
+    color: #1c1c1c;
+}
+
+.reservation-details p {
+    margin: 5px 0;
+}
+
+.countdown-container {
+    background: #f5f5f5;
+    padding: 10px;
+    border-radius: 4px;
+    color: #1c1c1c;
+}
+
+.countdown {
+    font-family: monospace;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.no-reservations {
+    color: #666;
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+}
+
+/*history*/
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .navbar .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Adjust dropdown behavior for mobile */
+    .dropdown-menu {
+        position: static; /* Stack vertically on small screens */
+        width: 100%;
+        box-shadow: none;
+        background-color: #1a2a4a; /* Match parent background */
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 0;
+    }
+
+    .dropdown-menu li a {
+        padding-left: 40px; /* Indent dropdown items */
+        text-align: left;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .btn-partner {
+        font-size: 16px;
+        padding: 12px 25px;
+    }
+}

@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<parkingSensorData xmlns="http://example.org/parking/sensor#">
+    <location id="KLCC">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>452</availableSpaces>
+        <temperature>28.5</temperature>
+        <humidity>75</humidity>
+        <status>operational</status>
+    </location>
+    <location id="TimesSquareKL">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>973</availableSpaces>
+        <temperature>29.0</temperature>
+        <humidity>70</humidity>
+        <status>operational</status>
+    </location>
+
+    <location id="OneUtama">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>1250</availableSpaces>
+        <status>operational</status>
+    </location>
+    <location id="SunwayPyramid">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>2100</availableSpaces>
+        <status>operational</status>
+    </location>
+
+    <location id="Komtar">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>320</availableSpaces>
+        <status>operational</status>
+    </location>
+    <location id="GurneyPlaza">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>840</availableSpaces>
+        <status>operational</status>
+    </location>
+
+    <location id="JohorBahruCitySquare">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>850</availableSpaces>
+        <status>operational</status>
+    </location>
+    <location id="KSLMall">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>640</availableSpaces>
+        <status>operational</status>
+    </location>
+
+    <location id="IpohParade">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>300</availableSpaces>
+        <status>operational</status>
+    </location>
+    <location id="GreentownMall">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>250</availableSpaces>
+        <status>operational</status>
+    </location>
+
+    <location id="AmanCentral">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>950</availableSpaces>
+        <status>operational</status>
+    </location>
+    <location id="AlorSetarTower">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>200</availableSpaces>
+        <status>operational</status>
+    </location>
+
+    <location id="KBMall">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>500</availableSpaces>
+        <status>operational</status>
+    </location>
+    <location id="WakafCheYeh">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>400</availableSpaces>
+        <status>operational</status>
+    </location>
+
+    <location id="MahkotaParade">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>700</availableSpaces>
+        <status>operational</status>
+    </location>
+    <location id="DataranPahlawan">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>900</availableSpaces>
+        <status>operational</status>
+    </location>
+
+    <location id="SerembanPrima">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>300</availableSpaces>
+        <status>operational</status>
+    </location>
+    <location id="TerminalOne">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>400</availableSpaces>
+        <status>operational</status>
+    </location>
+
+    <location id="EastCoastMall">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>500</availableSpaces>
+        <status>operational</status>
+    </location>
+    <location id="BerjayaMegamall">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>480</availableSpaces>
+        <status>operational</status>
+    </location>
+
+    <location id="KangarPlaza">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>120</availableSpaces>
+        <status>operational</status>
+    </location>
+    <location id="PerlisMall">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>150</availableSpaces>
+        <status>operational</status>
+    </location>
+
+    <location id="SuriaSabah">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>700</availableSpaces>
+        <status>operational</status>
+    </location>
+    <location id="ImagoMall">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>950</availableSpaces>
+        <status>operational</status>
+    </location>
+
+    <location id="VivacityMegamall">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>870</availableSpaces>
+        <status>operational</status>
+    </location>
+    <location id="PlazaMerdeka">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>630</availableSpaces>
+        <status>operational</status>
+    </location>
+
+    <location id="KTCCMall">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>600</availableSpaces>
+        <status>operational</status>
+    </location>
+    <location id="GiantKT">
+        <timestamp>2023-11-15T14:30:45.123456</timestamp>
+        <availableSpaces>450</availableSpaces>
+        <status>operational</status>
+    </location>
+</parkingSensorData>

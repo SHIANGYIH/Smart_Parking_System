@@ -1,0 +1,287 @@
+@prefix park: <http://example.org/parking#> .
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix mal: <http://example.org/malaysia#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Malaysian States (unchanged)
+mal:KualaLumpur a mal:State ; rdfs:label "Kuala Lumpur" .
+mal:Selangor a mal:State ; rdfs:label "Selangor" .
+mal:Penang a mal:State ; rdfs:label "Penang" .
+mal:Johor a mal:State ; rdfs:label "Johor" .
+mal:Perak a mal:State ; rdfs:label "Perak" .
+mal:Kedah a mal:State ; rdfs:label "Kedah" .
+mal:Kelantan a mal:State ; rdfs:label "Kelantan" .
+mal:Melaka a mal:State ; rdfs:label "Melaka" .
+mal:NegeriSembilan a mal:State ; rdfs:label "Negeri Sembilan" .
+mal:Pahang a mal:State ; rdfs:label "Pahang" .
+mal:Perlis a mal:State ; rdfs:label "Perlis" .
+mal:Sabah a mal:State ; rdfs:label "Sabah" .
+mal:Sarawak a mal:State ; rdfs:label "Sarawak" .
+mal:Terengganu a mal:State ; rdfs:label "Terengganu" .
+
+# Kuala Lumpur
+park:KLCC a park:ParkingLocation ;
+    rdfs:label "KLCC Underground Parking" ;
+    geo:lat "3.1579"^^xsd:decimal ; 
+    geo:long "101.7116"^^xsd:decimal ;
+    park:hasState mal:KualaLumpur ; 
+    park:totalSpaces "2500"^^xsd:integer ; 
+    park:availableSpaces "2500"^^xsd:integer ;
+    park:type "underground" .
+
+park:TimesSquareKL a park:ParkingLocation ;
+    rdfs:label "Berjaya Times Square Parking" ;
+    geo:lat "3.1422"^^xsd:decimal ; 
+    geo:long "101.7100"^^xsd:decimal ;
+    park:hasState mal:KualaLumpur ; 
+    park:totalSpaces "1800"^^xsd:integer ; 
+    park:availableSpaces "1000"^^xsd:integer ;
+    park:type "multi-level" .
+
+# Selangor
+park:OneUtama a park:ParkingLocation ;
+    rdfs:label "1 Utama Shopping Centre Parking" ;
+    geo:lat "3.1497"^^xsd:decimal ; 
+    geo:long "101.6167"^^xsd:decimal ;
+    park:hasState mal:Selangor ; 
+    park:totalSpaces "7000"^^xsd:integer ; 
+    park:availableSpaces "7000"^^xsd:integer ;
+    park:type "multi-level" .
+
+park:SunwayPyramid a park:ParkingLocation ;
+    rdfs:label "Sunway Pyramid Parking" ;
+    geo:lat "3.0738"^^xsd:decimal ; 
+    geo:long "101.6075"^^xsd:decimal ;
+    park:hasState mal:Selangor ; 
+    park:totalSpaces "4500"^^xsd:integer ; 
+    park:availableSpaces "4500"^^xsd:integer ;
+    park:type "basement" .
+
+# Penang
+park:Komtar a park:ParkingLocation ;
+    rdfs:label "Komtar Parking Complex" ;
+    geo:lat "5.4145"^^xsd:decimal ; 
+    geo:long "100.3292"^^xsd:decimal ;
+    park:hasState mal:Penang ; 
+    park:totalSpaces "1200"^^xsd:integer ; 
+    park:availableSpaces "1200"^^xsd:integer ;
+    park:type "multi-level" .
+
+park:GurneyPlaza a park:ParkingLocation ;
+    rdfs:label "Gurney Plaza Parking" ;
+    geo:lat "5.4353"^^xsd:decimal ; 
+    geo:long "100.3112"^^xsd:decimal ;
+    park:hasState mal:Penang ; 
+    park:totalSpaces "1600"^^xsd:integer ; 
+    park:availableSpaces "1600"^^xsd:integer ;
+    park:type "underground" .
+
+# Johor
+park:JohorBahruCitySquare a park:ParkingLocation ;
+    rdfs:label "Johor Bahru City Square Parking" ;
+    geo:lat "1.4624"^^xsd:decimal ; 
+    geo:long "103.7639"^^xsd:decimal ;
+    park:hasState mal:Johor ; 
+    park:totalSpaces "1500"^^xsd:integer ; 
+    park:availableSpaces "1500"^^xsd:integer ;
+    park:type "open-air" .
+
+park:KSLMall a park:ParkingLocation ;
+    rdfs:label "KSL Mall Parking" ;
+    geo:lat "1.4865"^^xsd:decimal ; 
+    geo:long "103.7602"^^xsd:decimal ;
+    park:hasState mal:Johor ; 
+    park:totalSpaces "1300"^^xsd:integer ; 
+    park:availableSpaces "1300"^^xsd:integer ;
+    park:type "multi-level" .
+
+# Perak
+park:IpohParade a park:ParkingLocation ;
+    rdfs:label "Ipoh Parade Parking" ;
+    geo:lat "4.5975"^^xsd:decimal ; 
+    geo:long "101.0901"^^xsd:decimal ;
+    park:hasState mal:Perak ; 
+    park:totalSpaces "800"^^xsd:integer ; 
+    park:availableSpaces "800"^^xsd:integer ;
+    park:type "basement" .
+
+park:GreentownMall a park:ParkingLocation ;
+    rdfs:label "Greentown Mall Parking" ;
+    geo:lat "4.6050"^^xsd:decimal ; 
+    geo:long "101.0850"^^xsd:decimal ;
+    park:hasState mal:Perak ; 
+    park:totalSpaces "600"^^xsd:integer ; 
+    park:availableSpaces "600"^^xsd:integer ;
+    park:type "open-air" .
+
+# Kedah
+park:AmanCentral a park:ParkingLocation ;
+    rdfs:label "Aman Central Parking" ;
+    geo:lat "6.1190"^^xsd:decimal ; 
+    geo:long "100.3675"^^xsd:decimal ;
+    park:hasState mal:Kedah ; 
+    park:totalSpaces "1200"^^xsd:integer ; 
+    park:availableSpaces "1200"^^xsd:integer ;
+    park:type "multi-level" .
+
+park:AlorSetarTower a park:ParkingLocation ;
+    rdfs:label "Alor Setar Tower Parking" ;
+    geo:lat "6.1210"^^xsd:decimal ; 
+    geo:long "100.3687"^^xsd:decimal ;
+    park:hasState mal:Kedah ; 
+    park:totalSpaces "500"^^xsd:integer ; 
+    park:availableSpaces "500"^^xsd:integer ;
+    park:type "open-air" .
+
+# Kelantan
+park:KBMall a park:ParkingLocation ;
+    rdfs:label "KB Mall Parking" ;
+    geo:lat "6.1219"^^xsd:decimal ; 
+    geo:long "102.2410"^^xsd:decimal ;
+    park:hasState mal:Kelantan ; 
+    park:totalSpaces "900"^^xsd:integer ; 
+    park:availableSpaces "900"^^xsd:integer ;
+    park:type "multi-level" .
+
+park:WakafCheYeh a park:ParkingLocation ;
+    rdfs:label "Wakaf Che Yeh Parking" ;
+    geo:lat "6.0689"^^xsd:decimal ; 
+    geo:long "102.2600"^^xsd:decimal ;
+    park:hasState mal:Kelantan ;
+    park:totalSpaces "700"^^xsd:integer ; 
+    park:availableSpaces "700"^^xsd:integer ;
+    park:type "open-air" .
+
+# Melaka
+park:MahkotaParade a park:ParkingLocation ;
+    rdfs:label "Mahkota Parade Parking" ;
+    geo:lat "2.1911"^^xsd:decimal ; 
+    geo:long "102.2487"^^xsd:decimal ;
+    park:hasState mal:Melaka ; 
+    park:totalSpaces "1100"^^xsd:integer ; 
+    park:availableSpaces "1100"^^xsd:integer ;
+    park:type "multi-level" .
+
+park:DataranPahlawan a park:ParkingLocation ;
+    rdfs:label "Dataran Pahlawan Parking" ;
+    geo:lat "2.1919"^^xsd:decimal ; 
+    geo:long "102.2521"^^xsd:decimal ;
+    park:hasState mal:Melaka ; 
+    park:totalSpaces "1400"^^xsd:integer ; 
+    park:availableSpaces "1400"^^xsd:integer ;
+    park:type "underground" .
+
+# Negeri Sembilan
+park:SerembanPrima a park:ParkingLocation ;
+    rdfs:label "Seremban Prima Parking" ;
+    geo:lat "2.7284"^^xsd:decimal ; 
+    geo:long "101.9381"^^xsd:decimal ;
+    park:hasState mal:NegeriSembilan ; 
+    park:totalSpaces "600"^^xsd:integer ; 
+    park:availableSpaces "600"^^xsd:integer ;
+    park:type "open-air" .
+
+park:TerminalOne a park:ParkingLocation ;
+    rdfs:label "Terminal One Mall Parking" ;
+    geo:lat "2.7287"^^xsd:decimal ; 
+    geo:long "101.9395"^^xsd:decimal ;
+    park:hasState mal:NegeriSembilan ; 
+    park:totalSpaces "500"^^xsd:integer ; 
+    park:availableSpaces "500"^^xsd:integer ;
+    park:type "multi-level" .
+
+# Pahang
+park:EastCoastMall a park:ParkingLocation ;
+    rdfs:label "East Coast Mall Parking" ;
+    geo:lat "3.8148"^^xsd:decimal ; 
+    geo:long "103.3260"^^xsd:decimal ;
+    park:hasState mal:Pahang ; 
+    park:totalSpaces "1000"^^xsd:integer ; 
+    park:availableSpaces "1000"^^xsd:integer ;
+    park:type "multi-level" .
+
+park:BerjayaMegamall a park:ParkingLocation ;
+    rdfs:label "Berjaya Megamall Parking" ;
+    geo:lat "3.8131"^^xsd:decimal ; 
+    geo:long "103.3267"^^xsd:decimal ;
+    park:hasState mal:Pahang ; 
+    park:totalSpaces "800"^^xsd:integer ; 
+    park:availableSpaces "800"^^xsd:integer ;
+    park:type "basement" .
+
+# Perlis
+park:KangarPlaza a park:ParkingLocation ;
+    rdfs:label "Kangar Plaza Parking" ;
+    geo:lat "6.4406"^^xsd:decimal ; 
+    geo:long "100.1983"^^xsd:decimal ;
+    park:hasState mal:Perlis ; 
+    park:totalSpaces "400"^^xsd:integer ; 
+    park:availableSpaces "400"^^xsd:integer ;
+    park:type "open-air" .
+
+park:PerlisMall a park:ParkingLocation ;
+    rdfs:label "Perlis Mall Parking" ;
+    geo:lat "6.4431"^^xsd:decimal ; 
+    geo:long "100.2011"^^xsd:decimal ;
+    park:hasState mal:Perlis ; 
+    park:totalSpaces "300"^^xsd:integer ; 
+    park:availableSpaces "300"^^xsd:integer ;
+    park:type "multi-level" .
+
+# Sabah
+park:SuriaSabah a park:ParkingLocation ;
+    rdfs:label "Suria Sabah Parking" ;
+    geo:lat "5.9881"^^xsd:decimal ; 
+    geo:long "116.0734"^^xsd:decimal ;
+    park:hasState mal:Sabah ; 
+    park:totalSpaces "900"^^xsd:integer ; 
+    park:availableSpaces "900"^^xsd:integer ;
+    park:type "multi-level" .
+
+park:ImagoMall a park:ParkingLocation ;
+    rdfs:label "Imago Mall Parking" ;
+    geo:lat "5.9603"^^xsd:decimal ; 
+    geo:long "116.0720"^^xsd:decimal ;
+    park:hasState mal:Sabah ; 
+    park:totalSpaces "1200"^^xsd:integer ; 
+    park:availableSpaces "1200"^^xsd:integer ;
+    park:type "basement" .
+
+# Sarawak
+park:VivacityMegamall a park:ParkingLocation ;
+    rdfs:label "Vivacity Megamall Parking" ;
+    geo:lat "1.5284"^^xsd:decimal ; 
+    geo:long "110.3695"^^xsd:decimal ;
+    park:hasState mal:Sarawak ; 
+    park:totalSpaces "1500"^^xsd:integer ; 
+    park:availableSpaces "1500"^^xsd:integer ;
+    park:type "multi-level" .
+
+park:PlazaMerdeka a park:ParkingLocation ;
+    rdfs:label "Plaza Merdeka Parking" ;
+    geo:lat "1.5600"^^xsd:decimal ; 
+    geo:long "110.3444"^^xsd:decimal ;
+    park:hasState mal:Sarawak ; 
+    park:totalSpaces "1000"^^xsd:integer ; 
+    park:availableSpaces "1000"^^xsd:integer ;
+    park:type "underground" .
+
+# Terengganu
+park:KTCCMall a park:ParkingLocation ;
+    rdfs:label "KTCC Mall Parking" ;
+    geo:lat "5.3333"^^xsd:decimal ; 
+    geo:long "103.1500"^^xsd:decimal ;
+    park:hasState mal:Terengganu ; 
+    park:totalSpaces "1000"^^xsd:integer ; 
+    park:availableSpaces "1000"^^xsd:integer ;
+    park:type "multi-level" .
+
+park:GiantKT a park:ParkingLocation ;
+    rdfs:label "Giant Kuala Terengganu Parking" ;
+    geo:lat "5.3167"^^xsd:decimal ; 
+    geo:long "103.1508"^^xsd:decimal ;
+    park:hasState mal:Terengganu ; 
+    park:totalSpaces "800"^^xsd:integer ; 
+    park:availableSpaces "800"^^xsd:integer ;
+    park:type "open-air" .

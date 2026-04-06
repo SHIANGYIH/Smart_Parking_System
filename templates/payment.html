@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}{{ location_name }} Payment - ParkEase{% endblock %}
+
+{% block content %}
+<div class="payment-container">
+  <h2>Pay for Parking at {{ parking.name }}</h2>
+  <div class="payment-type">
+    <p>Parking Type: {{ parking.type }}</p>
+    <p>Available Spaces: {{ parking.available_spaces }} / {{ parking.total_spaces }}</p>
+  </div>
+
+  <form id="paymentForm" action="{{ url_for('process_payment') }}" method="POST">
+    <!-- Only show vehicle number and duration selection -->
+    <label for="vehicleNumber">Vehicle Number</label>
+    <input type="text" id="vehicleNumber" name="vehicle_number" 
+           placeholder="Enter vehicle number" required maxlength="10">
+
+    <label>Select Parking Duration</label>
+    <div class="duration-buttons">
+      <button type="button" data-minutes="30">30 min</button>
+      <button type="button" data-minutes="60">1 hour</button>
+      <button type="button" data-minutes="90">1 hour 30 min</button>
+      <button type="button" data-minutes="120">2 hour</button>
+    </div>
+    <input type="hidden" name="duration" id="durationInput" value="30">
+
+    <div class="info">
+      <p>Cost per hour: <span>RM 0.60</span></p>
+      <p>Date: <span id="currentDate"></span></p>
+      <p>Start Time: <span id="startTime"></span></p>
+      <p>End Time: <span id="endTime"></span></p>
+      <p>Total Cost: <span id="totalCost">RM 0.00</span></p>
+    </div>
+
+    <label>Select Payment Method</label>
+    <div class="payment-methods">
+      <button type="button" data-method="touchngo">
+        <img src="{{ url_for('static', filename='tng.png') }}" alt="Touch n Go" />
+        Touch n Go
+      </button>
+      <button type="button" data-method="grabpay">
+        <img src="{{ url_for('static', filename='grab.png') }}" alt="GrabPay" />
+        GrabPay
+      </button>
+      <button type="button" data-method="duitnow">
+        <img src="{{ url_for('static', filename='duitnow.jpg') }}" alt="DuitNow QR Pay" />
+        DuitNow QR Pay
+      </button>
+    </div>
+
+    <button type="submit" class="submit-btn">Confirm Reservation</button>
+  </form>
+</div>
+
+<script>
+  const vehicleInput = document.getElementById('vehicleNumber');
+  vehicleInput.addEventListener('input', () => {
+    vehicleInput.value = vehicleInput.value.toUpperCase();
+  });
+
+  const durationButtons = document.querySelectorAll('.duration-buttons button');
+  let selectedMinutes = 30; // default 30 min
+  let costPerHour = 0.6;
+
+  const currentDateSpan = document.getElementById('currentDate');
+  const startTimeSpan = document.getElementById('startTime');
+  const endTimeSpan = document.getElementById('endTime');
+  const totalCostSpan = document.getElementById('totalCost');
+
+  // Set current date and start time when page loads
+  const now = new Date();
+  currentDateSpan.textContent = now.toLocaleDateString();
+  startTimeSpan.textContent = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+
+  // Calculate and update end time and total cost
+  function updateTimes() {
+    const end = new Date(now.getTime() + selectedMinutes * 60000);
+    endTimeSpan.textContent = end.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    const cost = (selectedMinutes / 60) * costPerHour;
+    totalCostSpan.textContent = "RM " + cost.toFixed(2);
+  }
+
+  durationButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      durationButtons.forEach(btn => btn.classList.remove('selected'));
+      button.classList.add('selected');
+      selectedMinutes = parseInt(button.getAttribute('data-minutes'));
+      updateTimes();
+    });
+  });
+
+  // Initialize with default selected button
+  durationButtons[0].classList.add('selected');
+  updateTimes();
+
+</script>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Select State - ParkEase{% endblock %}
+
+{% block content %}
+<div class="state-selection">
+    <div class="container">
+        <h1>Select a State in Malaysia</h1>
+        <div class="state-grid">
+            {% for state in states %}
+            <a href="{{ url_for('parking_spots', state=state.uri) }}" class="state-card">
+                <h3>{{ state.name }}</h3>
+                <p>View parking locations</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<style>
+.state-selection {
+    padding: 60px 0;
+    background-color: #1a2a4a;
+    color: #333;
+}
+
+.state-selection h1 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #ffffff;
+}
+
+.state-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.state-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    color: #333;
+}
+
+.state-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.state-card h3 {
+    margin-top: 0;
+    color: #2e7bff;
+}
+
+.state-card p {
+    color: #666;
+    margin-bottom: 0;
+}
+</style>
+{% endblock %}

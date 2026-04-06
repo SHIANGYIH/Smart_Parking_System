@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}{{ state_name }} Parking - ParkEase{% endblock %}
+
+
+{% block content %}
+<div class="parking-container">
+    <div class="container">
+        <div class="parking-header">
+            <h1>Parking Locations in {{ state_name }}</h1>
+            <div class="datetime-box">
+                <span id="datetime"></span>
+            </div>
+            <p>Parking availability information</p>
+        </div>
+        
+        <div class="parking-list">
+            {% for parking in parking_data %}
+            <div class="parking-cards">
+                <div class="parking-cards-header">
+                    <h3>{{ parking.name }}</h3>
+                </div>
+                <div class="parking-cards-body">
+                    <div class="availability">
+                        <span>Available: {{ parking.available_spaces }}</span>
+                    </div>
+                    <div class="availability">
+                        <span>Total: {{ parking.total_spaces }}</span>
+                    </div>
+                    <div></div>
+                    <div class="availability">
+                            <span>Availability: {{ ((parking.available_spaces / parking.total_spaces) * 100) | round(1) }}%</span>
+                    </div>
+                    <div class="availability-bar">
+                        <div class="availability-fill" 
+                             style="width: {{ (parking.available_spaces / parking.total_spaces * 100) }}%"></div>
+                    </div>
+                    <div>
+                        <span class="parking-type">Parking Type: {{ parking.type }}</span>
+                    </div>
+                    <div class="parking-actions">
+                        <a href="{{ url_for('reserve_parking', parking_id=parking.id) }}" class="submit-btn">Reserve Parking</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+<script>
+document.querySelectorAll('.reserve-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const parkingId = this.dataset.parkingId;
+        const totalSpaces = parseInt(this.dataset.totalSpaces);
+        
+        // Redirect to history with parking details
+        window.location.href = `/history?parking_id=${parkingId}&action=reserve&total=${totalSpaces}`;
+    });
+});
+
+// This would be triggered after returning from history page
+window.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('reserved')) {
+        const parkingId = urlParams.get('parking_id');
+        const totalSpaces = parseInt(urlParams.get('total'));
+        
+        // Update the display
+        const newAvailable = totalSpaces - 1;
+        const percentage = (newAvailable / totalSpaces) * 100;
+        
+        document.querySelector(`.availability-fill`).style.width = `${percentage}%`;
+        document.querySelector('.availability span').textContent = 
+            `Availability: ${percentage.toFixed(1)}%`;
+        document.querySelector('.availability span:nth-child(2)').textContent = 
+            `(${newAvailable} of ${totalSpaces} spaces available)`;
+    }
+});
+</script>

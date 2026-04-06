@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Parking History - ParkEase{% endblock %}
+
+{% block content %}
+<div class="history-container">
+    <h1>Your Parking History</h1>
+    
+    <!-- Active Reservations -->
+    <div class="reservation-section">
+        <h2>Active Parking</h2>
+        {% if active_reservations %}
+            {% for res in active_reservations %}
+            <div class="reservation-card active">
+                <div class="reservation-header">
+                    <h3>{{ res.parking_info.name }}</h3>
+                    <span class="status-badge">Active</span>
+                </div>
+                
+                <div class="reservation-details">
+                    <p><strong>Vehicle:</strong> {{ res.vehicle_number }}</p>
+                    <p><strong>Duration:</strong> {{ (res.duration/60)|round(1) }} hours</p>
+                    <p><strong>Start:</strong> {{ res.start_time.strftime('%Y-%m-%d %I:%M %p') }}</p>
+                    <p><strong>End:</strong> {{ res.end_time.strftime('%Y-%m-%d %I:%M %p') }}</p>
+                </div>
+                
+                <div class="countdown-container">
+                    <p>Time remaining:</p>
+                    <div class="countdown" id="countdown-{{ res.id }}">
+                        {{ ((res.end_time - now).seconds // 3600) }}:{{ ((res.end_time - now).seconds % 3600) // 60 }}:{{ (res.end_time - now).seconds % 60 }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-reservations">No active parking reservations</p>
+        {% endif %}
+    </div>
+    
+    <!-- Past Reservations -->
+    <div class="reservation-section">
+        <h2>Past Parking</h2>
+        {% if past_reservations %}
+            {% for res in past_reservations %}
+            <div class="reservation-card past">
+                <div class="reservation-header">
+                    <h3>{{ res.parking_info.name }}</h3>
+                    <span class="status-badge">Completed</span>
+                </div>
+                
+                <div class="reservation-details">
+                    <p><strong>Vehicle:</strong> {{ res.vehicle_number }}</p>
+                    <p><strong>Duration:</strong> {{ (res.duration/60)|round(1) }} hours</p>
+                    <p><strong>Date:</strong> {{ res.start_time.strftime('%Y-%m-%d') }}</p>
+                    <p><strong>Time:</strong> {{ res.start_time.strftime('%I:%M %p') }} - {{ res.end_time.strftime('%I:%M %p') }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-reservations">No past parking reservations</p>
+        {% endif %}
+    </div>
+</div>
+
+{% if active_reservations %}
+<script>
+// Countdown timers for active reservations
+{% for res in active_reservations %}
+(function() {
+    const endTime = new Date("{{ res.end_time.isoformat() }}").getTime();
+    const countdown = document.getElementById('countdown-{{ res.id }}');
+    
+    const timer = setInterval(() => {
+        const now = new Date().getTime();
+        const distance = endTime - now;
+        
+        if (distance < 0) {
+            clearInterval(timer);
+            countdown.textContent = "EXPIRED";
+            return;
+        }
+        
+        const hours = Math.floor(distance / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        countdown.textContent = `${hours}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }, 1000);
+})();
+{% endfor %}
+</script>
+{% endif %}
+
+
+{% endblock %}
